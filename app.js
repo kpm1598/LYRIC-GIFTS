@@ -3,13 +3,42 @@
 "use strict";
 var WA = "918310231562", EMAIL = "lyricgifts@gmail.com";
 window.LG_PRODUCTS = [
- {id:"magic-mug", name:"Magic Mug", icon:"sparkles", img:"https://images.pexels.com/photos/8329866/pexels-photo-8329866.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Hand holding a plain black magic mug", tag:"Hero product", kind:"mug", desc:"Looks plain black — pour a hot drink and your photo magically appears. The gift everyone films."},
- {id:"photo-mug", name:"Photo Coffee Mug", icon:"mug", img:"https://images.pexels.com/photos/6312270/pexels-photo-6312270.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Two plain white ceramic coffee mugs ready for a photo print", tag:"Bestseller", kind:"mug", desc:"Your favourite photo printed in full colour on a classic coffee mug. Morning coffee, but personal."},
- {id:"keychain", name:"Photo Keychain", icon:"key", img:"https://images.pexels.com/photos/1194027/pexels-photo-1194027.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Colourful character keychains hanging on a rope", tag:"Pocket gift", kind:"keychain", desc:"Your photo on a sturdy keychain in different shapes. Small gift, carried everywhere, every day."},
- {id:"mousepad", name:"Photo Mousepad", icon:"mouse", img:"https://images.pexels.com/photos/7430755/pexels-photo-7430755.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Black computer mouse resting on a mousepad on a desk", tag:"Desk gift", kind:"mousepad", desc:"Your photo or design on a smooth mousepad. Perfect for students and work desks."},
- {id:"mug-keychain", name:"Mug + Keychain Combo", icon:"gift", img:"https://images.pexels.com/photos/7358313/pexels-photo-7358313.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Hands exchanging a wrapped gift box with an orange ribbon", tag:"Combo", kind:"mug", desc:"Photo coffee mug plus a matching photo keychain. One gift, two surprises."},
- {id:"magic-keychain", name:"Magic Mug + Keychain Combo", icon:"sparkles", img:"https://images.pexels.com/photos/8329866/pexels-photo-8329866.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Hand holding a plain black magic mug", tag:"Best combo", kind:"mug", desc:"The magic reveal mug plus a matching photo keychain. Our most-loved gift set."}
+ {id:"magic-mug", name:"Magic Mug", icon:"sparkles", img:"https://images.pexels.com/photos/8329866/pexels-photo-8329866.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.14&fp-y=0.80&w=1200&h=800", pos:"18% 82%", alt:"Hand holding a plain black magic mug", tag:"Hero product", kind:"mug", desc:"Looks plain black — pour a hot drink and your photo magically appears. The gift everyone films."},
+ {id:"photo-mug", name:"Photo Coffee Mug", icon:"mug", img:"https://images.pexels.com/photos/6312270/pexels-photo-6312270.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.48&fp-y=0.68&w=1200&h=800", pos:"50% 72%", alt:"Two plain white ceramic coffee mugs ready for a photo print", tag:"Bestseller", kind:"mug", desc:"Your favourite photo printed in full colour on a classic coffee mug. Morning coffee, but personal."},
+ {id:"keychain", name:"Photo Keychain", icon:"key", img:"https://images.pexels.com/photos/1194027/pexels-photo-1194027.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.50&fp-y=0.42&w=1200&h=800", pos:"50% 42%", alt:"Colourful character keychains hanging on a rope", tag:"Pocket gift", kind:"keychain", desc:"Your photo on a sturdy keychain in different shapes. Small gift, carried everywhere, every day."},
+ {id:"mousepad", name:"Photo Mousepad", icon:"mouse", img:"https://images.pexels.com/photos/7430755/pexels-photo-7430755.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.62&fp-y=0.55&w=1200&h=800", pos:"62% 55%", alt:"Black computer mouse resting on a mousepad on a desk", tag:"Desk gift", kind:"mousepad", desc:"Your photo or design on a smooth mousepad. Perfect for students and work desks."},
+ {id:"mug-keychain", name:"Mug + Keychain Combo", icon:"gift", img:"https://images.pexels.com/photos/7358313/pexels-photo-7358313.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.45&fp-y=0.62&w=1200&h=800", pos:"45% 62%", alt:"Hands exchanging a wrapped gift box with an orange ribbon", tag:"Combo", kind:"mug", desc:"Photo coffee mug plus a matching photo keychain. One gift, two surprises."},
+ {id:"magic-keychain", name:"Magic Mug + Keychain Combo", icon:"sparkles", img:"https://images.pexels.com/photos/8329866/pexels-photo-8329866.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=focalpoint&fp-x=0.14&fp-y=0.80&w=1200&h=800", pos:"18% 82%", alt:"Hand holding a plain black magic mug", tag:"Best combo", kind:"mug", desc:"The magic reveal mug plus a matching photo keychain. Our most-loved gift set."}
 ];
+
+window.LG_KEYCHAIN_SHAPES=[
+ {id:"heart",name:"Heart"},{id:"rectangle",name:"Rectangle"},
+ {id:"square",name:"Square"},{id:"oval",name:"Oval"}
+];
+/* printed keychain mockup: design scene clipped to MDF shape, white front,
+   black back edge, metal ring + chain. photo = data/object URL or null. */
+function keychainSVG(shape,t,photo,nameText,wishText){
+  var paths={
+    heart:'M200 352 C84 258 44 190 44 128 C44 66 92 34 140 34 C172 34 196 54 200 82 C204 54 228 34 260 34 C308 34 356 66 356 128 C356 190 316 258 200 352Z',
+    rectangle:'M92 30 h216 a22 22 0 0 1 22 22 v300 a22 22 0 0 1 -22 22 H92 a22 22 0 0 1 -22 -22 V52 a22 22 0 0 1 22 -22Z',
+    square:'M58 44 h284 a24 24 0 0 1 24 24 v264 a24 24 0 0 1 -24 24 H58 a24 24 0 0 1 -24 -24 V68 a24 24 0 0 1 24 -24Z',
+    oval:'M200 22 C292 22 344 104 344 200 C344 296 292 378 200 378 C108 378 56 296 56 200 C56 104 108 22 200 22Z'
+  };
+  var d=paths[shape]||paths.rectangle;
+  var cid="kc"+Math.random().toString(36).slice(2,8);
+  var scene=window.LG_ART?window.LG_ART.scene(t,{photo:photo,name:nameText,wish:wishText}):"";
+  return '<svg class="keychain-svg" viewBox="0 0 400 500" role="img" aria-label="Printed '+esc(shape)+' keychain preview">'
+    +'<circle cx="200" cy="34" r="27" fill="none" stroke="#c9ccd4" stroke-width="9"/>'
+    +'<circle cx="200" cy="74" r="11" fill="none" stroke="#aab0bc" stroke-width="6"/>'
+    +'<circle cx="200" cy="94" r="9" fill="none" stroke="#c9ccd4" stroke-width="5"/>'
+    +'<g transform="translate(6 108)"><path d="'+d+'" fill="#17141c"/></g>'
+    +'<clipPath id="'+cid+'"><path d="'+d+'" transform="translate(0 104)"/></clipPath>'
+    +'<g clip-path="url(#'+cid+')"><rect x="0" y="104" width="400" height="392" fill="#ffffff"/>'
+    +'<g transform="translate(-52 176) scale(0.42)">'+scene+'</g></g>'
+    +'<path d="'+d+'" transform="translate(0 104)" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="3"/>'
+    +'<circle cx="200" cy="132" r="10" fill="#241d30" stroke="#c9ccd4" stroke-width="4"/></svg>';
+}
+window.LG_KEYCHAIN_SVG=keychainSVG;
 
 /* ---------- inline SVG icons + logo (no emoji icons, no icon font) ---------- */
 var ICON_PATHS={
@@ -47,12 +76,15 @@ var ICON_PATHS={
 };
 function icon(name,cls){return '<svg class="icon '+(cls||"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(ICON_PATHS[name]||"")+"</svg>";}
 function logoSVG(size){
- return '<svg class="logo-mark" width="'+(size||44)+'" height="'+(size||44)+'" viewBox="0 0 64 64" role="img" aria-label="Lyric Gifts LG logo">'
- +'<rect width="64" height="64" rx="14" fill="#17101f" stroke="#ffb703" stroke-opacity=".55"/>'
- +'<path d="M13 24c3-7 9-10 15-10M51 24c-3-7-9-10-15-10" stroke="#ffb703" fill="none" stroke-width="1.5" stroke-linecap="round"/>'
- +'<path d="M17 18c2 1 3 3 3 5M47 18c-2 1-3 3-3 5" stroke="#ffb703" fill="none" stroke-width="1.3" stroke-linecap="round"/>'
- +'<text x="32" y="31" text-anchor="middle" font-family="Georgia,serif" font-size="23" fill="#f4f1ea">L</text>'
- +'<text x="32" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="#ffb703">G</text></svg>';
+  var h=size||46;
+  if(window.LG_LOGO)return '<span class="logo-badge"><img src="'+window.LG_LOGO+'" alt="Lyric Gifts logo" style="height:'+h+'px"></span>';
+  return '<span class="logo-badge logo-fallback">LG</span>';
+}
+function setFavicon(){
+  if(!window.LG_LOGO)return;
+  var l=document.querySelector('link[rel="icon"]');
+  if(!l){l=document.createElement("link");l.rel="icon";document.head.appendChild(l);}
+  l.type="image/png";l.href=window.LG_LOGO;
 }
 window.LG_ICON=icon;
 function fillIcons(){document.querySelectorAll("[data-icon]").forEach(function(el){el.innerHTML=icon(el.dataset.icon);el.classList.add("ic-filled");});}
@@ -68,10 +100,10 @@ function saveCart(c){localStorage.setItem(KEY,JSON.stringify(c));updateCartBadge
 function cartCount(){return cart().reduce(function(n,i){return n+i.qty;},0);}
 function addToCart(item){
   var c=cart();
-  var sig=[item.productId,item.templateId||"",item.nameText||"",item.wishText||"",item.note||""].join("|");
+  var sig=[item.productId,item.templateId||"",item.shape||"",item.nameText||"",item.wishText||"",item.note||""].join("|");
   var found=c.filter(function(i){return i.sig===sig;})[0];
   if(found){found.qty+=item.qty||1;}
-  else{c.push({sig:sig,productId:item.productId,templateId:item.templateId||"",nameText:item.nameText||"",wishText:item.wishText||"",note:item.note||"",hasPhoto:!!item.hasPhoto,qty:item.qty||1});}
+  else{c.push({sig:sig,productId:item.productId,templateId:item.templateId||"",shape:item.shape||"",nameText:item.nameText||"",wishText:item.wishText||"",note:item.note||"",hasPhoto:!!item.hasPhoto,qty:item.qty||1});}
   saveCart(c); toast("Added to cart");
 }
 function updateCartBadge(){document.querySelectorAll(".cart-count").forEach(function(el){el.textContent=cartCount();});}
@@ -86,7 +118,7 @@ function chrome(){
   if(h)h.innerHTML='<div class="wrap nav"><a class="logo" href="index.html" aria-label="Lyric Gifts home">'+logoSVG(46)+'<span class="logo-text">LYRIC <span>GIFTS</span><small>Personalized Prints</small></span></a><nav>'+nav+
     '<a class="cart-link" href="cart.html">'+icon("cart")+'Cart<span class="cart-count">0</span></a></nav></div>';
   var f=document.getElementById("site-footer");
-  if(f)f.innerHTML='<div class="wrap cols"><div class="footer-brand">'+logoSVG(58)+'<h4>Lyric Gifts</h4><p>Your photo on magic mugs, mugs, keychains & mousepads. Printed by us in Bengaluru.</p></div>'+
+  if(f)f.innerHTML='<div class="wrap cols"><div class="footer-brand">'+logoSVG(92)+'<h4>Lyric Gifts</h4><p>Your photo on magic mugs, mugs, keychains & mousepads. Printed by us in Bengaluru.</p></div>'+
     '<div><h4>Shop</h4><a href="products.html">All products</a><a href="templates.html">Design templates</a><a href="preview.html">3D Preview studio</a><a href="cart.html">Your cart</a></div>'+
     '<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="about.html">About us</a><a href="contact.html">Contact</a></div>'+
     '<div><h4>Reach us</h4><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp us</a><a href="mailto:'+EMAIL+'">'+EMAIL+'</a><a href="https://www.instagram.com/_lyric_gifts_/" target="_blank" rel="noopener">Instagram @_lyric_gifts_</a><p>Bengaluru · College pickup</p></div></div>'+
@@ -104,19 +136,43 @@ function renderProducts(elId,limit){
   var el=document.getElementById(elId);if(!el)return;
   var list=limit?window.LG_PRODUCTS.slice(0,limit):window.LG_PRODUCTS;
   el.innerHTML=list.map(function(p){
-    return '<article class="card"><div class="product-visual"><img src="'+p.img+'" alt="'+esc(p.alt)+'" loading="lazy"><span class="product-icon">'+icon(p.icon)+'</span></div><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
-    '<div class="actions"><button class="btn small" data-add="'+p.id+'">Add to cart</button>'+
-    '<a class="btn small ghost" href="preview.html?product='+p.id+'">Preview design</a></div>'+
-    '<small style="color:var(--muted)">Price confirmed on WhatsApp</small></article>';
+    var shapes=(p.kind==="keychain"||p.id.indexOf("keychain")>0)
+      ? '<div class="shape-row" role="group" aria-label="Keychain shape for '+esc(p.name)+'"><span>Keychain shape:</span>'
+        +window.LG_KEYCHAIN_SHAPES.map(function(sh,i){
+            return '<button type="button" class="shape-chip'+(i===0?" active":"")+'" data-shape="'+sh.id+'" data-for="'+p.id+'">'+sh.name+'</button>';}).join("")+'</div>'
+      : "";
+    return '<article class="card product-card"><div class="product-visual"><img src="'+p.img+'" alt="'+esc(p.alt)+'" loading="lazy" style="object-position:'+(p.pos||"50% 50%")+'"><span class="product-icon">'+icon(p.icon)+'</span></div><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+shapes
+    +'<div class="actions"><button class="btn small" data-add="'+p.id+'">Add to cart</button>'
+    +'<a class="btn small ghost" href="preview.html?product='+p.id+'">Preview design</a></div>'
+    +'<small style="color:var(--muted)">Price confirmed on WhatsApp</small></article>';
   }).join("");
-  el.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){addToCart({productId:b.dataset.add});});});
+  el.querySelectorAll(".shape-chip").forEach(function(ch){
+    ch.addEventListener("click",function(){
+      el.querySelectorAll('.shape-chip[data-for="'+ch.dataset.for+'"]').forEach(function(x){x.classList.remove("active");});
+      ch.classList.add("active");
+    });
+  });
+  el.querySelectorAll("[data-add]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var card=b.closest(".card"),chip=card?card.querySelector(".shape-chip.active"):null;
+      addToCart({productId:b.dataset.add,shape:chip?chip.dataset.shape:""});
+    });
+  });
+}
+function renderKeychainShapes(){
+  var el=document.getElementById("keychain-shapes");if(!el||!window.LG_ART)return;
+  var t=template("sunflower-polaroid-birthday")||window.LG_TEMPLATES[0];
+  el.innerHTML=window.LG_KEYCHAIN_SHAPES.map(function(sh){
+    return '<article class="card shape-card">'+keychainSVG(sh.id,t,null,"Your Name","")
+      +'<h3>'+sh.name+' keychain</h3><p>White printed front · black back · metal ring. Your photo and design printed on the front — shown here with a sample design.</p>'
+      +'<div class="actions"><a class="btn small" href="preview.html?product=keychain&shape='+sh.id+'">Preview '+sh.name.toLowerCase()+'</a></div></article>';
+  }).join("");
 }
 
 /* ---------- templates ---------- */
 function tplVisual(t){
-  var slot=t.type==="photo"?'<div class="photo-slot">YOUR<br>PHOTO</div>':"";
-  return '<div class="tpl-visual layout-'+t.layout+'" style="background:'+t.bg+';color:#fff">'+slot+
-    '<div class="headline" style="color:'+t.accent+'">'+esc(t.headline)+'</div><div class="tplsub">'+esc(t.sub)+"</div></div>";
+  if(window.LG_ART)return '<div class="tpl-visual">'+window.LG_ART.svg(t,{})+'</div>';
+  return '<div class="tpl-visual" style="background:'+t.bg+'"><div class="headline" style="color:'+t.accent+'">'+esc(t.headline)+'</div></div>';
 }
 function renderTemplates(){
   var el=document.getElementById("template-grid");if(!el)return;
@@ -144,6 +200,7 @@ function renderTemplates(){
 function initPreview(){
   var stage=document.getElementById("stage");if(!stage)return;
   var prodSel=document.getElementById("pv-product"),tplSel=document.getElementById("pv-template"),
+      shapeSel=document.getElementById("pv-shape"),shapeWrap=document.getElementById("pv-shape-wrap"),
       fileIn=document.getElementById("pv-photo"),nameIn=document.getElementById("pv-name"),
       wishIn=document.getElementById("pv-wish"),noteIn=document.getElementById("pv-note");
   prodSel.innerHTML=window.LG_PRODUCTS.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+"</option>";}).join("");
@@ -151,6 +208,11 @@ function initPreview(){
   prodSel.value=window.LG_PRODUCTS[0].id;tplSel.value=window.LG_TEMPLATES[0].id;
   if(qs("product")&&product(qs("product")))prodSel.value=qs("product");
   if(qs("template")&&template(qs("template")))tplSel.value=qs("template");
+  if(shapeSel){
+    shapeSel.innerHTML=window.LG_KEYCHAIN_SHAPES.map(function(sh){
+      return '<option value="'+sh.id+'">'+sh.name+' keychain</option>';}).join("");
+    if(qs("shape"))shapeSel.value=qs("shape");
+  }
   var photoURL="",photoImg=null,rotY=-14,rotX=4,auto=true,magicOn=false;
   fileIn.addEventListener("change",function(){
     var f=fileIn.files&&fileIn.files[0];if(!f)return;
@@ -158,22 +220,25 @@ function initPreview(){
     photoURL=URL.createObjectURL(f);photoImg=new Image();photoImg.onload=function(){draw();};photoImg.src=photoURL;toast("Photo added — hit Preview");
   });
   function designHTML(t){
-    var img=(t.type==="photo"&&photoURL)?'<img class="photo" src="'+photoURL+'" alt="Your uploaded photo on the design">':"";
-    var slot=(t.type==="photo"&&!photoURL)?'<div class="photo-slot" style="width:110px;height:110px;border:2px dashed rgba(255,255,255,.6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#fff;margin-bottom:8px">YOUR PHOTO<br>HERE</div>':"";
-    return '<div class="design layout-'+t.layout+'" style="background:'+t.bg+'">'+img+slot+
-      '<div class="overlay"><div class="d-head" style="color:'+t.accent+'">'+esc(t.headline)+"</div>"+
-      (nameIn.value?'<div class="d-name">'+esc(nameIn.value)+"</div>":"")+
-      (wishIn.value?'<div class="d-wish">'+esc(wishIn.value)+"</div>":"")+"</div></div>";
+    if(window.LG_ART)return '<div class="design-svg">'+window.LG_ART.svg(t,{
+      photo:(t.type==="photo"&&photoURL)?photoURL:null,
+      name:nameIn.value.trim(),wish:wishIn.value.trim()})+'</div>';
+    return '<div class="design" style="background:'+t.bg+'"><div class="overlay"><div class="d-head" style="color:'+t.accent+'">'+esc(t.headline)+'</div></div></div>';
   }
   function draw(){
     var p=product(prodSel.value),t=template(tplSel.value);
     var inner;
-    if(p.kind==="keychain")inner='<div class="scene"><div class="keychain-mock" id="mock" style="transform:rotateY('+rotY+'deg)">'+designHTML(t)+'<div class="shade"></div></div></div>';
+    var shape=shapeSel?shapeSel.value:"heart";
+    if(shapeWrap)shapeWrap.style.display=(p.kind==="keychain"||p.id.indexOf("keychain")>0)?"":"none";
+    if(p.kind==="keychain"){
+      inner='<div class="scene keychain-scene">'+keychainSVG(shape,t,(t.type==="photo"&&photoURL)?photoURL:null,nameIn.value.trim(),wishIn.value.trim())
+        +'<p class="hint">Printed front · black back · '+esc(shape)+' shape</p></div>';
+    }
     else if(p.kind==="mousepad")inner='<div class="scene"><div class="mousepad-mock" id="mock">'+designHTML(t)+'<div class="shade"></div></div></div>';
     else{
       var magic=(p.id==="magic-mug"||p.id==="magic-keychain")&&!magicOn;
-      inner='<div class="scene"><div class="mug" id="mock" style="transform:rotateX('+rotX+'deg) rotateY('+rotY+'deg)"><div class="mug-handle"></div><div class="mug-body">'+designHTML(t)+
-        (magic?'<div class="magic-dark">Magic mug is dark now…<br>pour a hot drink</div>':"")+'<div class="shade"></div></div><div class="mug-rim"></div></div></div>';
+      inner='<div class="scene"><div class="mug" id="mock" style="transform:rotateX('+rotX+'deg) rotateY('+rotY+'deg)"><div class="mug-handle"></div><div class="mug-body">'+designHTML(t)
+        +(magic?'<div class="magic-dark">Magic mug is dark now…<br>pour a hot drink</div>':"")+'<div class="shade"></div></div><div class="mug-rim"></div></div></div>';
     }
     var isMagic=(p.id==="magic-mug"||p.id==="magic-keychain");
     var mount=document.getElementById("mug3d"),innerEl=stage.querySelector(".stage-inner");
@@ -196,6 +261,7 @@ function initPreview(){
   }
   document.getElementById("preview-btn").addEventListener("click",function(){draw();toast("Here is your ready product — drag to rotate");});
   [prodSel,tplSel].forEach(function(s){s.addEventListener("change",draw);});
+  if(shapeSel)shapeSel.addEventListener("change",draw);
   [nameIn,wishIn].forEach(function(s){s.addEventListener("input",draw);});
   var mb=document.getElementById("magic-btn");
   if(mb)mb.addEventListener("click",function(){magicOn=!magicOn;mb.innerHTML=icon("mug")+(magicOn?" Cool it down":" Pour hot drink (magic reveal)");draw();});
@@ -208,8 +274,11 @@ function initPreview(){
   stage.addEventListener("pointerdown",function(e){if(e.target&&e.target.className==="mug3d-canvas")return;dragging=true;lx=e.clientX;ly=e.clientY;auto=false;if(ab)ab.innerHTML=icon("play")+" Auto-rotate";});
   window.addEventListener("pointermove",function(e){if(!dragging)return;rotY+=(e.clientX-lx)*0.45;rotX+=(e.clientY-ly)*0.2;rotY=Math.max(-55,Math.min(55,rotY));rotX=Math.max(-14,Math.min(18,rotX));lx=e.clientX;ly=e.clientY;draw();});
   window.addEventListener("pointerup",function(){dragging=false;});
+  var rb=document.getElementById("reset-view-btn");
+  if(rb)rb.addEventListener("click",function(){
+    if(window.LG3D)window.LG3D.resetView();rotY=-14;rotX=4;draw();toast("View reset — design facing you");});
   document.getElementById("pv-add").addEventListener("click",function(){
-    addToCart({productId:prodSel.value,templateId:tplSel.value,nameText:nameIn.value.trim(),wishText:wishIn.value.trim(),note:noteIn.value.trim(),hasPhoto:!!photoURL});
+    addToCart({productId:prodSel.value,templateId:tplSel.value,shape:(shapeSel&&(product(prodSel.value).kind==="keychain"||prodSel.value.indexOf("keychain")>0))?shapeSel.value:"",nameText:nameIn.value.trim(),wishText:wishIn.value.trim(),note:noteIn.value.trim(),hasPhoto:!!photoURL});
   });
   draw();
 }
@@ -219,6 +288,7 @@ function itemLine(i){
   var p=product(i.productId),t=i.templateId?template(i.templateId):null;
   var bits=[p?p.name:i.productId];
   if(t)bits.push("Design: "+t.name);
+  if(i.shape)bits.push("Keychain shape: "+i.shape);
   if(i.nameText)bits.push("Name: "+i.nameText);
   if(i.wishText)bits.push("Wish: "+i.wishText);
   if(i.note)bits.push("Note: "+i.note);
@@ -277,7 +347,7 @@ function initCheckout(){
     document.getElementById("wa-send").href="https://wa.me/"+WA+"?text="+encodeURIComponent(text);
     document.getElementById("mail-send").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Lyric Gifts order "+oid)+"&body="+encodeURIComponent(text);
     saveCart([]);
-    conf.scrollIntoView({behavior:"smooth"});
+    if(conf.scrollIntoView)conf.scrollIntoView({behavior:"smooth"});
   });
 }
 
@@ -285,7 +355,7 @@ function initCheckout(){
 function initFaq(){document.querySelectorAll(".faq-item button").forEach(function(b){b.addEventListener("click",function(){b.parentElement.classList.toggle("open");});});}
 
 document.addEventListener("DOMContentLoaded",function(){
-  chrome();fillIcons();renderProducts("home-products",3);renderProducts("all-products");
+  chrome();setFavicon();fillIcons();renderKeychainShapes();renderProducts("home-products",3);renderProducts("all-products");
   renderTemplates();initPreview();renderCart();initCheckout();initFaq();
 });
 window.LG={addToCart:addToCart,cart:cart};

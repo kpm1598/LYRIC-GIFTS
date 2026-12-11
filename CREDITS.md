@@ -20,3 +20,17 @@ do not imply endorsement by the photographers or people pictured.
 Logo: inline SVG recreation of the Lyric Gifts "LG" monogram (Kasim's own
 Canva logo) in `app.js` (`logoSVG`) and `favicon.svg`. Icons: hand-drawn
 inline SVG stroke set in `app.js` (`ICON_PATHS`) — no icon font, no emoji icons.
+
+
+## Design artwork
+- Template scenes are original SVG illustrations in `designs.js`, recreating
+  the layout style of Kasim's own Canva previous work (no customer
+  photos/names) plus original photoless wish illustrations.
+- Photoless designs also created in Kasim's Canva as "photoless template":
+  https://www.canva.com/d/8uXjXWdHElyyYp1 (6 pages: birthday, anniversary,
+  best brother, best sister, best teacher, best friends).
+  Part 2, also titled "photoless template" (Canva generated 6+4 pages
+  instead of one 10-page design): https://www.canva.com/d/0Y3JpylHopR8mYi
+  (4 pages: anime vibes, pet lover, congratulations, thank you).
+  Pages can be copied into one design inside Canva if desired.
+- Logo: Kasim's own Canva LG logo, embedded in `logo.js`.

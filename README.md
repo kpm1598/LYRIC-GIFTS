@@ -74,3 +74,25 @@ All paths are relative, so the site also works from any subfolder or local file 
 - Real product photos are Pexels CDN URLs (no binary files, text-only push safe); sources/licence in `CREDITS.md`.
 - Real 3D mug: `preview3d.js` + Three.js 0.160 CDN (cdnjs). Canvas texture wraps template+photo+name/wish; drag 360°, pinch/scroll zoom, auto-rotate, magic hot-drink slider; WebGL fallback message + flat preview.
 - The "Orders are open! Delivery from 24 Dec 2026…" banner was removed from home/products/about (11 Dec 2026).
+
+
+## Fix pass (11 Dec 2026, Kasim live-test feedback)
+- `designs.js`: one rich SVG scene engine (1200x600 wrap) for template cards,
+  keychain/mousepad mockups, flat fallback AND the 3D mug texture, so the
+  design seen on the card is what wraps the mug. Canva previous-work themes
+  (sunflower polaroid, floral wreath, confetti, brown collage, botanical,
+  vintage family, cute cats, balloon script, sweetest, initial wreath) and
+  illustrated photoless wish designs (cake, rings, trophy, apple/book, anime
+  star, paw/cat, confetti, flowers).
+- `logo.js`: exact LG logo from Kasim's Canva design, cropped, white bg made
+  transparent, base64 data URI (54 KB) for header/footer/favicon.
+- Keychain shapes heart/rectangle/square/oval (white printed front, black
+  back): shape selector on product cards + Preview Studio, printed mockups
+  on products page, shape carried into cart/WhatsApp order.
+- 3D fix: cylinder UVs + texture.offset.x=0.5 (design was on the back with
+  the old lathe), front-facing start, reset-view button, visible fallback.
+- Stock photos: Pexels focal-point crops (mug fp 0.14/0.80, gift 0.45/0.62,
+  white mugs 0.48/0.68) + object-position; prominent 240px card photos and
+  a home gallery.
+- Canva copy of photoless designs: design "photoless template"
+  (see CREDITS.md for links).
