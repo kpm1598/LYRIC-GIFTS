@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D Preview Studio — Lyric Gifts</title>
 <meta name="description" content="Lyric Gifts Bengaluru — your photo on magic mugs, coffee mugs, keychains and mousepads. Order on WhatsApp.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="preview">
@@ -15,29 +16,29 @@
 <p class="sub">Upload your photo, pick a product and design, add a name or wish — then hit Preview to see your ready product. Drag it to rotate.</p>
 <div class="studio">
 <div class="panel">
-<label for="pv-product">Product</label><select id="pv-product"></select>
-<label for="pv-template">Design template</label><select id="pv-template"></select>
-<label for="pv-photo">Your photo (for photo designs)</label>
+<label for="pv-product"><span data-icon="box"></span> Product</label><select id="pv-product"></select>
+<label for="pv-template"><span data-icon="layout"></span> Design template</label><select id="pv-template"></select>
+<label for="pv-photo"><span data-icon="camera"></span> Your photo (for photo designs)</label>
 <input type="file" id="pv-photo" accept="image/*">
 <p class="hint">Your photo stays in your browser for preview. When you order, you'll send the photo to us in the WhatsApp chat — one easy attach.</p>
-<label for="pv-name">Name on design (optional)</label>
+<label for="pv-name"><span data-icon="user"></span> Name on design (optional)</label>
 <input type="text" id="pv-name" placeholder="e.g. Happy Birthday Ananya">
-<label for="pv-wish">Wish / message (optional)</label>
+<label for="pv-wish"><span data-icon="heart"></span> Wish / message (optional)</label>
 <input type="text" id="pv-wish" placeholder="e.g. Love you always!">
-<label for="pv-note">Note for us (optional)</label>
+<label for="pv-note"><span data-icon="mail"></span> Note for us (optional)</label>
 <input type="text" id="pv-note" placeholder="Anything we should know?">
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-<button class="btn" id="preview-btn">✨ Preview</button>
-<button class="btn ghost" id="pv-add">Add this design to cart</button>
+<button class="btn" id="preview-btn"><span data-icon="eye"></span> Preview</button>
+<button class="btn ghost" id="pv-add"><span data-icon="cart"></span> Add this design to cart</button>
 </div>
 </div>
 <div>
-<div class="stage" id="stage"><div class="stage-inner"></div>
+<div class="stage" id="stage"><div id="mug3d" class="mug3d-mount"></div><div class="stage-inner"></div><p class="hint" id="webgl-fallback" style="display:none">3D needs WebGL, which this browser could not start — showing the flat preview instead. Try Chrome for full 3D.</p>
 <div class="stage-controls">
-<button class="btn small ghost" id="auto-btn">⏸ Stop rotation</button>
-<button class="btn small" id="magic-btn" style="display:none">☕ Pour hot drink (magic reveal)</button>
+<button class="btn small ghost" id="auto-btn"><span data-icon="pause"></span> Stop rotation</button>
+<button class="btn small" id="magic-btn" style="display:none"><span data-icon="mug"></span> Pour hot drink (magic reveal)</button><label class="magic-slider" id="magic-slider-wrap" style="display:none">Hot drink <input type="range" id="magic-slider" min="0" max="100" value="0" aria-label="Magic mug hot drink reveal"></label>
 </div>
-<p class="drag-hint">👆 Drag the product to rotate it</p>
+<p class="drag-hint"><span data-icon="rotate"></span> Drag to rotate 360° · pinch or scroll to zoom</p>
 </div>
 <div class="notice">This is a preview to help you choose. We always send you the final <strong>design proof for approval</strong> before printing.</div>
 </div>
@@ -45,7 +46,9 @@
 
 </main>
 <footer class="site" id="site-footer"></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script src="templates.js"></script>
+<script src="preview3d.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

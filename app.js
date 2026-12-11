@@ -3,13 +3,59 @@
 "use strict";
 var WA = "918310231562", EMAIL = "lyricgifts@gmail.com";
 window.LG_PRODUCTS = [
- {id:"magic-mug", name:"Magic Mug", icon:"✨", tag:"Hero product", kind:"mug", desc:"Looks plain black — pour a hot drink and your photo magically appears. The gift everyone films."},
- {id:"photo-mug", name:"Photo Coffee Mug", icon:"☕", tag:"Bestseller", kind:"mug", desc:"Your favourite photo printed in full colour on a classic coffee mug. Morning coffee, but personal."},
- {id:"keychain", name:"Photo Keychain", icon:"🔑", tag:"Pocket gift", kind:"keychain", desc:"Your photo on a sturdy keychain in different shapes. Small gift, carried everywhere, every day."},
- {id:"mousepad", name:"Photo Mousepad", icon:"🖱️", tag:"Desk gift", kind:"mousepad", desc:"Your photo or design on a smooth mousepad. Perfect for students and work desks."},
- {id:"mug-keychain", name:"Mug + Keychain Combo", icon:"🎁", tag:"Combo", kind:"mug", desc:"Photo coffee mug plus a matching photo keychain. One gift, two surprises."},
- {id:"magic-keychain", name:"Magic Mug + Keychain Combo", icon:"🪄", tag:"Best combo", kind:"mug", desc:"The magic reveal mug plus a matching photo keychain. Our most-loved gift set."}
+ {id:"magic-mug", name:"Magic Mug", icon:"sparkles", img:"https://images.pexels.com/photos/8329866/pexels-photo-8329866.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Hand holding a plain black magic mug", tag:"Hero product", kind:"mug", desc:"Looks plain black — pour a hot drink and your photo magically appears. The gift everyone films."},
+ {id:"photo-mug", name:"Photo Coffee Mug", icon:"mug", img:"https://images.pexels.com/photos/6312270/pexels-photo-6312270.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Two plain white ceramic coffee mugs ready for a photo print", tag:"Bestseller", kind:"mug", desc:"Your favourite photo printed in full colour on a classic coffee mug. Morning coffee, but personal."},
+ {id:"keychain", name:"Photo Keychain", icon:"key", img:"https://images.pexels.com/photos/1194027/pexels-photo-1194027.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Colourful character keychains hanging on a rope", tag:"Pocket gift", kind:"keychain", desc:"Your photo on a sturdy keychain in different shapes. Small gift, carried everywhere, every day."},
+ {id:"mousepad", name:"Photo Mousepad", icon:"mouse", img:"https://images.pexels.com/photos/7430755/pexels-photo-7430755.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Black computer mouse resting on a mousepad on a desk", tag:"Desk gift", kind:"mousepad", desc:"Your photo or design on a smooth mousepad. Perfect for students and work desks."},
+ {id:"mug-keychain", name:"Mug + Keychain Combo", icon:"gift", img:"https://images.pexels.com/photos/7358313/pexels-photo-7358313.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Hands exchanging a wrapped gift box with an orange ribbon", tag:"Combo", kind:"mug", desc:"Photo coffee mug plus a matching photo keychain. One gift, two surprises."},
+ {id:"magic-keychain", name:"Magic Mug + Keychain Combo", icon:"sparkles", img:"https://images.pexels.com/photos/8329866/pexels-photo-8329866.jpeg?auto=compress&cs=tinysrgb&w=900", alt:"Hand holding a plain black magic mug", tag:"Best combo", kind:"mug", desc:"The magic reveal mug plus a matching photo keychain. Our most-loved gift set."}
 ];
+
+/* ---------- inline SVG icons + logo (no emoji icons, no icon font) ---------- */
+var ICON_PATHS={
+ home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+ box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+ layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+ cube:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+ cart:'<circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.9a2 2 0 0 0 2-1.6L22 7H6"/>',
+ mug:'<path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a3.5 3.5 0 0 1 0 7H17M7 3.5c0 1-1 1.2-1 2.2M11 3.5c0 1-1 1.2-1 2.2"/>',
+ sparkles:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+ key:'<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M13.8 9.2l2.2 2.2"/>',
+ mouse:'<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/>',
+ gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.3C7.5 3.4 12 3.6 12 8zm0 0s4.5.2 4.5-2.3C16.5 3.4 12 3.6 12 8z"/>',
+ shield:'<path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16.5 15h.01"/>',
+ pin:'<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ chat:'<path d="M21 12a9 9 0 1 1-4.4-7.6L21 3l-1.3 4.2c.8 1.4 1.3 3 1.3 4.8z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2.5 1c-.3 1.5-1.4 2.3-3 2-4-.6-7.4-4-8-8-.3-1.6.5-2.7 2-3l1 2.5z"/>',
+ instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.6 2.6 0 1 1 12 12.6V14M12 17.2h.01"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.3c1.6.7 2.6 2.2 3 4.7"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ eye:'<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+ heart:'<path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/>',
+ check:'<path d="M4 12.5l5 5L20 6.5"/>',
+ rotate:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/>',
+ pause:'<path d="M9 5v14M15 5v14"/>',
+ play:'<path d="M7 4l13 8-13 8z"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>'
+};
+function icon(name,cls){return '<svg class="icon '+(cls||"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(ICON_PATHS[name]||"")+"</svg>";}
+function logoSVG(size){
+ return '<svg class="logo-mark" width="'+(size||44)+'" height="'+(size||44)+'" viewBox="0 0 64 64" role="img" aria-label="Lyric Gifts LG logo">'
+ +'<rect width="64" height="64" rx="14" fill="#17101f" stroke="#ffb703" stroke-opacity=".55"/>'
+ +'<path d="M13 24c3-7 9-10 15-10M51 24c-3-7-9-10-15-10" stroke="#ffb703" fill="none" stroke-width="1.5" stroke-linecap="round"/>'
+ +'<path d="M17 18c2 1 3 3 3 5M47 18c-2 1-3 3-3 5" stroke="#ffb703" fill="none" stroke-width="1.3" stroke-linecap="round"/>'
+ +'<text x="32" y="31" text-anchor="middle" font-family="Georgia,serif" font-size="23" fill="#f4f1ea">L</text>'
+ +'<text x="32" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="#ffb703">G</text></svg>';
+}
+window.LG_ICON=icon;
+function fillIcons(){document.querySelectorAll("[data-icon]").forEach(function(el){el.innerHTML=icon(el.dataset.icon);el.classList.add("ic-filled");});}
 function product(id){return window.LG_PRODUCTS.filter(function(p){return p.id===id;})[0];}
 function template(id){return (window.LG_TEMPLATES||[]).filter(function(t){return t.id===id;})[0];}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -26,7 +72,7 @@ function addToCart(item){
   var found=c.filter(function(i){return i.sig===sig;})[0];
   if(found){found.qty+=item.qty||1;}
   else{c.push({sig:sig,productId:item.productId,templateId:item.templateId||"",nameText:item.nameText||"",wishText:item.wishText||"",note:item.note||"",hasPhoto:!!item.hasPhoto,qty:item.qty||1});}
-  saveCart(c); toast("Added to cart 🛒");
+  saveCart(c); toast("Added to cart");
 }
 function updateCartBadge(){document.querySelectorAll(".cart-count").forEach(function(el){el.textContent=cartCount();});}
 function toast(msg){var t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t);}t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2400);}
@@ -34,13 +80,13 @@ function toast(msg){var t=document.querySelector(".toast");if(!t){t=document.cre
 /* ---------- shared header/footer ---------- */
 function chrome(){
   var page=document.body.dataset.page||"";
-  var links=[["index.html","Home","home"],["products.html","Products","products"],["templates.html","Designs","templates"],["preview.html","3D Preview","preview"],["about.html","About","about"],["faq.html","FAQ","faq"],["contact.html","Contact","contact"]];
-  var nav=links.map(function(l){return '<a href="'+l[0]+'"'+(page===l[2]?' class="active"':'')+">"+l[1]+"</a>";}).join("");
+  var links=[["index.html","Home","home","home"],["products.html","Products","products","box"],["templates.html","Designs","templates","layout"],["preview.html","3D Preview","preview","cube"],["about.html","About","about","users"],["faq.html","FAQ","faq","help"],["contact.html","Contact","contact","mail"]];
+  var nav=links.map(function(l){return '<a href="'+l[0]+'"'+(page===l[2]?' class="active"':'')+">"+icon(l[3])+l[1]+"</a>";}).join("");
   var h=document.getElementById("site-header");
-  if(h)h.innerHTML='<div class="wrap nav"><a class="logo" href="index.html">LYRIC <span>GIFTS</span></a><nav>'+nav+
-    '<a class="cart-link" href="cart.html">Cart<span class="cart-count">0</span></a></nav></div>';
+  if(h)h.innerHTML='<div class="wrap nav"><a class="logo" href="index.html" aria-label="Lyric Gifts home">'+logoSVG(46)+'<span class="logo-text">LYRIC <span>GIFTS</span><small>Personalized Prints</small></span></a><nav>'+nav+
+    '<a class="cart-link" href="cart.html">'+icon("cart")+'Cart<span class="cart-count">0</span></a></nav></div>';
   var f=document.getElementById("site-footer");
-  if(f)f.innerHTML='<div class="wrap cols"><div><h4>Lyric Gifts</h4><p>Your photo on magic mugs, mugs, keychains & mousepads. Printed by us in Bengaluru.</p></div>'+
+  if(f)f.innerHTML='<div class="wrap cols"><div class="footer-brand">'+logoSVG(58)+'<h4>Lyric Gifts</h4><p>Your photo on magic mugs, mugs, keychains & mousepads. Printed by us in Bengaluru.</p></div>'+
     '<div><h4>Shop</h4><a href="products.html">All products</a><a href="templates.html">Design templates</a><a href="preview.html">3D Preview studio</a><a href="cart.html">Your cart</a></div>'+
     '<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="about.html">About us</a><a href="contact.html">Contact</a></div>'+
     '<div><h4>Reach us</h4><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp us</a><a href="mailto:'+EMAIL+'">'+EMAIL+'</a><a href="https://www.instagram.com/_lyric_gifts_/" target="_blank" rel="noopener">Instagram @_lyric_gifts_</a><p>Bengaluru · College pickup</p></div></div>'+
@@ -48,7 +94,7 @@ function chrome(){
   if(!document.querySelector(".wa-float")){
     var a=document.createElement("a");a.className="wa-float";a.target="_blank";a.rel="noopener";
     a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Lyric Gifts! I want to order a custom gift.");
-    a.textContent="💬 WhatsApp";document.body.appendChild(a);
+    a.innerHTML=icon("chat")+" WhatsApp";document.body.appendChild(a);
   }
   updateCartBadge();
 }
@@ -58,7 +104,7 @@ function renderProducts(elId,limit){
   var el=document.getElementById(elId);if(!el)return;
   var list=limit?window.LG_PRODUCTS.slice(0,limit):window.LG_PRODUCTS;
   el.innerHTML=list.map(function(p){
-    return '<article class="card"><div class="product-visual" aria-hidden="true">'+p.icon+'</div><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
+    return '<article class="card"><div class="product-visual"><img src="'+p.img+'" alt="'+esc(p.alt)+'" loading="lazy"><span class="product-icon">'+icon(p.icon)+'</span></div><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
     '<div class="actions"><button class="btn small" data-add="'+p.id+'">Add to cart</button>'+
     '<a class="btn small ghost" href="preview.html?product='+p.id+'">Preview design</a></div>'+
     '<small style="color:var(--muted)">Price confirmed on WhatsApp</small></article>';
@@ -105,11 +151,11 @@ function initPreview(){
   prodSel.value=window.LG_PRODUCTS[0].id;tplSel.value=window.LG_TEMPLATES[0].id;
   if(qs("product")&&product(qs("product")))prodSel.value=qs("product");
   if(qs("template")&&template(qs("template")))tplSel.value=qs("template");
-  var photoURL="",rotY=-14,rotX=4,auto=true,magicOn=true;
+  var photoURL="",photoImg=null,rotY=-14,rotX=4,auto=true,magicOn=false;
   fileIn.addEventListener("change",function(){
     var f=fileIn.files&&fileIn.files[0];if(!f)return;
     if(photoURL)URL.revokeObjectURL(photoURL);
-    photoURL=URL.createObjectURL(f);draw();toast("Photo added — hit Preview ✨");
+    photoURL=URL.createObjectURL(f);photoImg=new Image();photoImg.onload=function(){draw();};photoImg.src=photoURL;toast("Photo added — hit Preview");
   });
   function designHTML(t){
     var img=(t.type==="photo"&&photoURL)?'<img class="photo" src="'+photoURL+'" alt="Your uploaded photo on the design">':"";
@@ -127,22 +173,39 @@ function initPreview(){
     else{
       var magic=(p.id==="magic-mug"||p.id==="magic-keychain")&&!magicOn;
       inner='<div class="scene"><div class="mug" id="mock" style="transform:rotateX('+rotX+'deg) rotateY('+rotY+'deg)"><div class="mug-handle"></div><div class="mug-body">'+designHTML(t)+
-        (magic?'<div class="magic-dark">Magic mug is dark now…<br>pour a hot drink ☕</div>':"")+'<div class="shade"></div></div><div class="mug-rim"></div></div></div>';
+        (magic?'<div class="magic-dark">Magic mug is dark now…<br>pour a hot drink</div>':"")+'<div class="shade"></div></div><div class="mug-rim"></div></div></div>';
     }
-    stage.querySelector(".stage-inner").innerHTML=inner;
+    var isMagic=(p.id==="magic-mug"||p.id==="magic-keychain");
+    var mount=document.getElementById("mug3d"),innerEl=stage.querySelector(".stage-inner");
+    var used3d=false;
+    if(p.kind==="mug"&&mount&&window.LG3D&&window.LG3D.available()){
+      used3d=window.LG3D.show(mount,t,(t.type==="photo"&&photoImg&&photoImg.complete)?photoImg:null,nameIn.value.trim(),wishIn.value.trim(),isMagic);
+      if(used3d&&isMagic)window.LG3D.setReveal(magicOn?1:0);
+    }
+    var fb=document.getElementById("webgl-fallback");
+    if(fb)fb.style.display=(p.kind==="mug"&&!used3d)?"":"none";
+    if(mount)mount.style.display=used3d?"":"none";
+    innerEl.style.display=used3d?"none":"";
+    if(!used3d)innerEl.innerHTML=inner;
     var mb=document.getElementById("magic-btn");
-    if(mb)mb.style.display=(p.id==="magic-mug"||p.id==="magic-keychain")?"":"none";
+    if(mb)mb.style.display=isMagic?"":"none";
+    var msw=document.getElementById("magic-slider-wrap");
+    if(msw)msw.style.display=(isMagic&&used3d)?"":"none";
+    var ms=document.getElementById("magic-slider");
+    if(ms)ms.value=magicOn?100:0;
   }
-  document.getElementById("preview-btn").addEventListener("click",function(){draw();toast("Here's your ready product ✨ Drag to rotate");});
+  document.getElementById("preview-btn").addEventListener("click",function(){draw();toast("Here is your ready product — drag to rotate");});
   [prodSel,tplSel].forEach(function(s){s.addEventListener("change",draw);});
   [nameIn,wishIn].forEach(function(s){s.addEventListener("input",draw);});
   var mb=document.getElementById("magic-btn");
-  if(mb)mb.addEventListener("click",function(){magicOn=!magicOn;mb.textContent=magicOn?"☕ Pour hot drink (magic reveal)":"❄️ Cool it down";draw();});
+  if(mb)mb.addEventListener("click",function(){magicOn=!magicOn;mb.innerHTML=icon("mug")+(magicOn?" Cool it down":" Pour hot drink (magic reveal)");draw();});
+  var mslider=document.getElementById("magic-slider");
+  if(mslider)mslider.addEventListener("input",function(){magicOn=+mslider.value>50;if(window.LG3D)window.LG3D.setReveal(+mslider.value/100);});
   var ab=document.getElementById("auto-btn");
-  if(ab)ab.addEventListener("click",function(){auto=!auto;ab.textContent=auto?"⏸ Stop rotation":"▶ Auto-rotate";});
-  setInterval(function(){if(auto){rotY+=0.7;if(rotY>42)rotY=-42;draw();}},60);
+  if(ab)ab.addEventListener("click",function(){auto=!auto;if(window.LG3D)window.LG3D.setAuto(auto);ab.innerHTML=icon(auto?"pause":"play")+(auto?" Stop rotation":" Auto-rotate");});
+  setInterval(function(){var p=product(prodSel.value);if(auto&&p.kind!=="mug"){rotY+=0.7;if(rotY>42)rotY=-42;draw();}},60);
   var dragging=false,lx=0,ly=0;
-  stage.addEventListener("pointerdown",function(e){dragging=true;lx=e.clientX;ly=e.clientY;auto=false;if(ab)ab.textContent="▶ Auto-rotate";});
+  stage.addEventListener("pointerdown",function(e){if(e.target&&e.target.className==="mug3d-canvas")return;dragging=true;lx=e.clientX;ly=e.clientY;auto=false;if(ab)ab.innerHTML=icon("play")+" Auto-rotate";});
   window.addEventListener("pointermove",function(e){if(!dragging)return;rotY+=(e.clientX-lx)*0.45;rotX+=(e.clientY-ly)*0.2;rotY=Math.max(-55,Math.min(55,rotY));rotX=Math.max(-14,Math.min(18,rotX));lx=e.clientX;ly=e.clientY;draw();});
   window.addEventListener("pointerup",function(){dragging=false;});
   document.getElementById("pv-add").addEventListener("click",function(){
@@ -165,13 +228,13 @@ function itemLine(i){
 function renderCart(){
   var el=document.getElementById("cart-list");if(!el)return;
   var c=cart();
-  if(!c.length){el.innerHTML='<div class="empty"><p style="font-size:2.4rem">🛒</p><p>Your cart is empty.</p><br><a class="btn" href="products.html">Browse products</a></div>';
+  if(!c.length){el.innerHTML='<div class="empty"><p class="empty-icon">'+icon("cart")+'</p><p>Your cart is empty.</p><br><a class="btn" href="products.html">Browse products</a></div>';
     var f=document.getElementById("cart-foot");if(f)f.style.display="none";return;}
   el.innerHTML=c.map(function(i,idx){
     return '<div class="cart-item"><div style="font-size:2rem">'+(product(i.productId)?product(i.productId).icon:"🎁")+'</div>'+
     '<div class="info"><strong>'+esc(product(i.productId)?product(i.productId).name:i.productId)+"</strong><small>"+esc(itemLine(i))+"</small></div>"+
     '<div class="qty"><button data-dec="'+idx+'" aria-label="Decrease">−</button><strong>'+i.qty+'</strong><button data-inc="'+idx+'" aria-label="Increase">+</button></div>'+
-    '<button class="remove" data-del="'+idx+'">Remove</button></div>';
+    '<button class="remove" data-del="'+idx+'">'+icon("trash")+' Remove</button></div>';
   }).join("");
   el.querySelectorAll("[data-inc]").forEach(function(b){b.onclick=function(){var c2=cart();c2[+b.dataset.inc].qty++;saveCart(c2);renderCart();};});
   el.querySelectorAll("[data-dec]").forEach(function(b){b.onclick=function(){var c2=cart();var i=+b.dataset.dec;c2[i].qty--;if(c2[i].qty<1)c2.splice(i,1);saveCart(c2);renderCart();};});
@@ -197,14 +260,14 @@ function initCheckout(){
     if(!name||phone.replace(/\D/g,"").length<10){toast("Please add your name and a valid phone number");return;}
     var d=new Date(),pad=function(n){return String(n).padStart(2,"0");};
     var oid="LG-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-    var lines=["Hi Lyric Gifts! I placed an order on your website 🎁","",
+    var lines=["Hi Lyric Gifts! I placed an order on your website","",
       "Order ID: "+oid,"Name: "+name,"Phone: "+phone];
     if(date)lines.push("Needed by: "+date);
     if(pickup)lines.push("Pickup/Delivery: "+pickup);
     lines.push("","My order:");
     c.forEach(function(i,idx){lines.push((idx+1)+". "+itemLine(i)+" × "+i.qty);});
     if(note)lines.push("","Note: "+note);
-    lines.push("","I will send my photo(s) here in this chat 📸","Please confirm the price and advance details. Thank you!");
+    lines.push("","I will send my photo(s) here in this chat","Please confirm the price and advance details. Thank you!");
     var text=lines.join("\n");
     document.getElementById("checkout-area").style.display="none";
     var conf=document.getElementById("confirmation");
@@ -222,7 +285,7 @@ function initCheckout(){
 function initFaq(){document.querySelectorAll(".faq-item button").forEach(function(b){b.addEventListener("click",function(){b.parentElement.classList.toggle("open");});});}
 
 document.addEventListener("DOMContentLoaded",function(){
-  chrome();renderProducts("home-products",3);renderProducts("all-products");
+  chrome();fillIcons();renderProducts("home-products",3);renderProducts("all-products");
   renderTemplates();initPreview();renderCart();initCheckout();initFaq();
 });
 window.LG={addToCart:addToCart,cart:cart};

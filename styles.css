@@ -137,3 +137,47 @@ footer.site a{display:block;padding:3px 0}
 .design.layout-botanical{background:#f2f5ec!important;color:#43573f}
 .design.layout-initial-wreath{background:#e6f4ea!important;color:#2a6b5e}
 .design.layout-family-script{background:#f1ead9!important;color:#333}
+
+/* logo, icons, real product photos */
+.icon{width:1.15em;height:1.15em;vertical-align:-.22em;flex:none}
+[data-icon]{display:inline-flex;color:var(--amber)}
+[data-icon] .icon{width:1.2em;height:1.2em}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-mark{flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.logo-text{display:flex;flex-direction:column;line-height:1.05}
+.logo-text small{font-size:.62rem;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
+.nav nav a{display:inline-flex;align-items:center;gap:6px}
+.footer-brand .logo-mark{margin-bottom:10px}
+footer.site a .icon{margin-right:6px}
+.wa-float{display:inline-flex;align-items:center;gap:8px}
+.btn .icon,[data-icon]{margin-right:2px}
+.hero-photo{max-width:760px;margin:34px auto 0;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.hero-photo img{width:100%;height:380px;object-fit:cover;display:block}
+.hero-photo figcaption{background:var(--card);color:var(--muted);padding:12px 16px;font-size:.92rem}
+.page-photo{border-radius:20px;overflow:hidden;border:1px solid var(--line);margin:0 0 24px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.page-photo img{width:100%;height:320px;object-fit:cover;display:block}
+.product-visual{position:relative;padding:0;overflow:hidden}
+.product-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.product-icon{position:absolute;left:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:rgba(15,15,23,.86);border:1px solid var(--amber);color:var(--amber);display:flex;align-items:center;justify-content:center}
+.product-icon .icon{width:22px;height:22px}
+.step-icon{color:var(--amber);margin-bottom:8px}
+.step-icon .icon{width:30px;height:30px}
+.step h3 .icon{color:var(--amber)}
+.trust-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:26px}
+.trust-row>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:3px}
+.trust-row .icon{width:28px;height:28px;color:var(--amber);margin-bottom:6px}
+.trust-row small{color:var(--muted)}
+.cart-thumb{width:72px;height:72px;border-radius:14px;overflow:hidden;flex:none;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--amber)}
+.cart-thumb img{width:100%;height:100%;object-fit:cover}
+.empty-icon .icon{width:52px;height:52px;color:var(--amber)}
+label .icon{color:var(--amber)}
+.faq-item button{display:flex;align-items:center;gap:10px}
+.faq-item button .icon{color:var(--amber);flex:none}
+@media(max-width:640px){.hero-photo img{height:260px}.page-photo img{height:230px}.logo-text small{display:none}}
+
+/* real 3D mug */
+.mug3d-mount{width:100%;min-height:340px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 78%,rgba(255,183,3,.16),transparent 62%)}
+.mug3d-canvas{max-width:100%;display:block;border-radius:14px}
+.magic-slider{display:flex;align-items:center;gap:8px;color:var(--cream);font-size:.85rem;font-weight:600}
+.magic-slider input{accent-color:var(--amber);width:130px}
+.keychain-mock,.mousepad-mock{filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}

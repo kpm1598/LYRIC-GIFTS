@@ -67,3 +67,10 @@ All paths are relative, so the site also works from any subfolder or local file 
 - No prices on the site — "Price confirmed on WhatsApp".
 - 50% advance, design proof before printing, college pickup Bengaluru.
 - Orders open, delivery from 24 Dec 2026, then ready next day.
+
+## Logo, icons, photos, 3D (11 Dec 2026 upgrade)
+- LG monogram recreated as inline SVG (app.js `logoSVG`) + `favicon.svg`, cream/amber on dark.
+- Inline SVG stroke icons (app.js `ICON_PATHS`/`icon()` + `data-icon` placeholders), no emoji icons, no icon font.
+- Real product photos are Pexels CDN URLs (no binary files, text-only push safe); sources/licence in `CREDITS.md`.
+- Real 3D mug: `preview3d.js` + Three.js 0.160 CDN (cdnjs). Canvas texture wraps template+photo+name/wish; drag 360°, pinch/scroll zoom, auto-rotate, magic hot-drink slider; WebGL fallback message + flat preview.
+- The "Orders are open! Delivery from 24 Dec 2026…" banner was removed from home/products/about (11 Dec 2026).
