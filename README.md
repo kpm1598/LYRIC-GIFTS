@@ -15,7 +15,7 @@ Vanilla HTML/CSS/JS, **no build step**. Works by opening `index.html` directly a
 | `index.html` | Home — hero, top products, how ordering works |
 | `products.html` | All 6 products, add to cart / preview |
 | `templates.html` | Design template gallery (photo + wish designs) |
-| `preview.html` | 3D Preview Studio — upload photo, pick design, rotate product |
+| `preview.html` | Design Preview — upload photo, pick design, flat mockup preview |
 | `cart.html` | Cart (localStorage), quantities |
 | `checkout.html` | Place order → confirmation + WhatsApp send (order auto-typed) |
 | `about.html` / `contact.html` / `faq.html` | Info pages |
@@ -68,18 +68,17 @@ All paths are relative, so the site also works from any subfolder or local file 
 - 50% advance, design proof before printing, college pickup Bengaluru.
 - Orders open, delivery from 24 Dec 2026, then ready next day.
 
-## Logo, icons, photos, 3D (11 Dec 2026 upgrade)
+## Logo, icons, photos (11 Dec 2026 upgrade)
 - LG monogram recreated as inline SVG (app.js `logoSVG`) + `favicon.svg`, cream/amber on dark.
 - Inline SVG stroke icons (app.js `ICON_PATHS`/`icon()` + `data-icon` placeholders), no emoji icons, no icon font.
 - Real product photos are Pexels CDN URLs (no binary files, text-only push safe); sources/licence in `CREDITS.md`.
-- Real 3D mug: `preview3d.js` + Three.js 0.160 CDN (cdnjs). Canvas texture wraps template+photo+name/wish; drag 360°, pinch/scroll zoom, auto-rotate, magic hot-drink slider; WebGL fallback message + flat preview.
 - The "Orders are open! Delivery from 24 Dec 2026…" banner was removed from home/products/about (11 Dec 2026).
 
 
 ## Fix pass (11 Dec 2026, Kasim live-test feedback)
 - `designs.js`: one rich SVG scene engine (1200x600 wrap) for template cards,
-  keychain/mousepad mockups, flat fallback AND the 3D mug texture, so the
-  design seen on the card is what wraps the mug. Canva previous-work themes
+  keychain/mousepad mockups and the flat design preview, so the
+  design seen on the card is what the customer previews. Canva previous-work themes
   (sunflower polaroid, floral wreath, confetti, brown collage, botanical,
   vintage family, cute cats, balloon script, sweetest, initial wreath) and
   illustrated photoless wish designs (cake, rings, trophy, apple/book, anime
@@ -87,12 +86,17 @@ All paths are relative, so the site also works from any subfolder or local file 
 - `logo.js`: exact LG logo from Kasim's Canva design, cropped, white bg made
   transparent, base64 data URI (54 KB) for header/footer/favicon.
 - Keychain shapes heart/rectangle/square/oval (white printed front, black
-  back): shape selector on product cards + Preview Studio, printed mockups
+  back): shape selector on product cards + Design Preview, printed mockups
   on products page, shape carried into cart/WhatsApp order.
-- 3D fix: cylinder UVs + texture.offset.x=0.5 (design was on the back with
-  the old lathe), front-facing start, reset-view button, visible fallback.
 - Stock photos: Pexels focal-point crops (mug fp 0.14/0.80, gift 0.45/0.62,
   white mugs 0.48/0.68) + object-position; prominent 240px card photos and
   a home gallery.
 - Canva copy of photoless designs: design "photoless template"
   (see CREDITS.md for links).
+
+## 3D preview parked (11 Dec 2026)
+Kasim said skip the 3D mug preview for now, revisit later. Three.js and
+`preview3d.js` are no longer loaded; `preview.html` is a flat design preview
+(SVG design scenes on mug/keychain/mousepad mockups, photo upload, template
+select, name/wish, add to cart; magic mug keeps a flat pour-hot-drink reveal).
+`preview3d.js` stays in the folder, unloaded, for the later revisit.

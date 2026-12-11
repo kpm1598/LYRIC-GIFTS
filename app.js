@@ -112,14 +112,14 @@ function toast(msg){var t=document.querySelector(".toast");if(!t){t=document.cre
 /* ---------- shared header/footer ---------- */
 function chrome(){
   var page=document.body.dataset.page||"";
-  var links=[["index.html","Home","home","home"],["products.html","Products","products","box"],["templates.html","Designs","templates","layout"],["preview.html","3D Preview","preview","cube"],["about.html","About","about","users"],["faq.html","FAQ","faq","help"],["contact.html","Contact","contact","mail"]];
+  var links=[["index.html","Home","home","home"],["products.html","Products","products","box"],["templates.html","Designs","templates","layout"],["preview.html","Preview","preview","eye"],["about.html","About","about","users"],["faq.html","FAQ","faq","help"],["contact.html","Contact","contact","mail"]];
   var nav=links.map(function(l){return '<a href="'+l[0]+'"'+(page===l[2]?' class="active"':'')+">"+icon(l[3])+l[1]+"</a>";}).join("");
   var h=document.getElementById("site-header");
   if(h)h.innerHTML='<div class="wrap nav"><a class="logo" href="index.html" aria-label="Lyric Gifts home">'+logoSVG(46)+'<span class="logo-text">LYRIC <span>GIFTS</span><small>Personalized Prints</small></span></a><nav>'+nav+
     '<a class="cart-link" href="cart.html">'+icon("cart")+'Cart<span class="cart-count">0</span></a></nav></div>';
   var f=document.getElementById("site-footer");
   if(f)f.innerHTML='<div class="wrap cols"><div class="footer-brand">'+logoSVG(92)+'<h4>Lyric Gifts</h4><p>Your photo on magic mugs, mugs, keychains & mousepads. Printed by us in Bengaluru.</p></div>'+
-    '<div><h4>Shop</h4><a href="products.html">All products</a><a href="templates.html">Design templates</a><a href="preview.html">3D Preview studio</a><a href="cart.html">Your cart</a></div>'+
+    '<div><h4>Shop</h4><a href="products.html">All products</a><a href="templates.html">Design templates</a><a href="preview.html">Preview design</a><a href="cart.html">Your cart</a></div>'+
     '<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="about.html">About us</a><a href="contact.html">Contact</a></div>'+
     '<div><h4>Reach us</h4><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp us</a><a href="mailto:'+EMAIL+'">'+EMAIL+'</a><a href="https://www.instagram.com/_lyric_gifts_/" target="_blank" rel="noopener">Instagram @_lyric_gifts_</a><p>Bengaluru · College pickup</p></div></div>'+
     '<div class="wrap" style="margin-top:22px;font-size:.85rem">© Lyric Gifts · Orders open — delivery from 24 Dec 2026, then ready next day · 50% advance · Design proof approved before printing</div>';
@@ -213,11 +213,11 @@ function initPreview(){
       return '<option value="'+sh.id+'">'+sh.name+' keychain</option>';}).join("");
     if(qs("shape"))shapeSel.value=qs("shape");
   }
-  var photoURL="",photoImg=null,rotY=-14,rotX=4,auto=true,magicOn=false;
+  var photoURL="",magicOn=false;
   fileIn.addEventListener("change",function(){
     var f=fileIn.files&&fileIn.files[0];if(!f)return;
     if(photoURL)URL.revokeObjectURL(photoURL);
-    photoURL=URL.createObjectURL(f);photoImg=new Image();photoImg.onload=function(){draw();};photoImg.src=photoURL;toast("Photo added — hit Preview");
+    photoURL=URL.createObjectURL(f);draw();toast("Photo added — hit Preview");
   });
   function designHTML(t){
     if(window.LG_ART)return '<div class="design-svg">'+window.LG_ART.svg(t,{
@@ -237,46 +237,20 @@ function initPreview(){
     else if(p.kind==="mousepad")inner='<div class="scene"><div class="mousepad-mock" id="mock">'+designHTML(t)+'<div class="shade"></div></div></div>';
     else{
       var magic=(p.id==="magic-mug"||p.id==="magic-keychain")&&!magicOn;
-      inner='<div class="scene"><div class="mug" id="mock" style="transform:rotateX('+rotX+'deg) rotateY('+rotY+'deg)"><div class="mug-handle"></div><div class="mug-body">'+designHTML(t)
+      inner='<div class="scene"><div class="mug" id="mock"><div class="mug-handle"></div><div class="mug-body">'+designHTML(t)
         +(magic?'<div class="magic-dark">Magic mug is dark now…<br>pour a hot drink</div>':"")+'<div class="shade"></div></div><div class="mug-rim"></div></div></div>';
     }
     var isMagic=(p.id==="magic-mug"||p.id==="magic-keychain");
-    var mount=document.getElementById("mug3d"),innerEl=stage.querySelector(".stage-inner");
-    var used3d=false;
-    if(p.kind==="mug"&&mount&&window.LG3D&&window.LG3D.available()){
-      used3d=window.LG3D.show(mount,t,(t.type==="photo"&&photoImg&&photoImg.complete)?photoImg:null,nameIn.value.trim(),wishIn.value.trim(),isMagic);
-      if(used3d&&isMagic)window.LG3D.setReveal(magicOn?1:0);
-    }
-    var fb=document.getElementById("webgl-fallback");
-    if(fb)fb.style.display=(p.kind==="mug"&&!used3d)?"":"none";
-    if(mount)mount.style.display=used3d?"":"none";
-    innerEl.style.display=used3d?"none":"";
-    if(!used3d)innerEl.innerHTML=inner;
+    stage.querySelector(".stage-inner").innerHTML=inner;
     var mb=document.getElementById("magic-btn");
     if(mb)mb.style.display=isMagic?"":"none";
-    var msw=document.getElementById("magic-slider-wrap");
-    if(msw)msw.style.display=(isMagic&&used3d)?"":"none";
-    var ms=document.getElementById("magic-slider");
-    if(ms)ms.value=magicOn?100:0;
   }
-  document.getElementById("preview-btn").addEventListener("click",function(){draw();toast("Here is your ready product — drag to rotate");});
+  document.getElementById("preview-btn").addEventListener("click",function(){draw();toast("Here is your design preview");});
   [prodSel,tplSel].forEach(function(s){s.addEventListener("change",draw);});
   if(shapeSel)shapeSel.addEventListener("change",draw);
   [nameIn,wishIn].forEach(function(s){s.addEventListener("input",draw);});
   var mb=document.getElementById("magic-btn");
   if(mb)mb.addEventListener("click",function(){magicOn=!magicOn;mb.innerHTML=icon("mug")+(magicOn?" Cool it down":" Pour hot drink (magic reveal)");draw();});
-  var mslider=document.getElementById("magic-slider");
-  if(mslider)mslider.addEventListener("input",function(){magicOn=+mslider.value>50;if(window.LG3D)window.LG3D.setReveal(+mslider.value/100);});
-  var ab=document.getElementById("auto-btn");
-  if(ab)ab.addEventListener("click",function(){auto=!auto;if(window.LG3D)window.LG3D.setAuto(auto);ab.innerHTML=icon(auto?"pause":"play")+(auto?" Stop rotation":" Auto-rotate");});
-  setInterval(function(){var p=product(prodSel.value);if(auto&&p.kind!=="mug"){rotY+=0.7;if(rotY>42)rotY=-42;draw();}},60);
-  var dragging=false,lx=0,ly=0;
-  stage.addEventListener("pointerdown",function(e){if(e.target&&e.target.className==="mug3d-canvas")return;dragging=true;lx=e.clientX;ly=e.clientY;auto=false;if(ab)ab.innerHTML=icon("play")+" Auto-rotate";});
-  window.addEventListener("pointermove",function(e){if(!dragging)return;rotY+=(e.clientX-lx)*0.45;rotX+=(e.clientY-ly)*0.2;rotY=Math.max(-55,Math.min(55,rotY));rotX=Math.max(-14,Math.min(18,rotX));lx=e.clientX;ly=e.clientY;draw();});
-  window.addEventListener("pointerup",function(){dragging=false;});
-  var rb=document.getElementById("reset-view-btn");
-  if(rb)rb.addEventListener("click",function(){
-    if(window.LG3D)window.LG3D.resetView();rotY=-14;rotX=4;draw();toast("View reset — design facing you");});
   document.getElementById("pv-add").addEventListener("click",function(){
     addToCart({productId:prodSel.value,templateId:tplSel.value,shape:(shapeSel&&(product(prodSel.value).kind==="keychain"||prodSel.value.indexOf("keychain")>0))?shapeSel.value:"",nameText:nameIn.value.trim(),wishText:wishIn.value.trim(),note:noteIn.value.trim(),hasPhoto:!!photoURL});
   });

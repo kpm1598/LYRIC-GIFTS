@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D Preview Studio — Lyric Gifts</title>
+<title>Design Preview — Lyric Gifts</title>
 <meta name="description" content="Lyric Gifts Bengaluru — your photo on magic mugs, coffee mugs, keychains and mousepads. Order on WhatsApp.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
@@ -12,8 +12,8 @@
 <header class="site" id="site-header"></header>
 <main>
 
-<section><div class="wrap"><h2 class="title">3D Preview Studio</h2>
-<p class="sub">Upload your photo, pick a product and design, add a name or wish — then hit Preview to see your ready product. Drag it to rotate.</p>
+<section><div class="wrap"><h2 class="title">Design Preview</h2>
+<p class="sub">Upload your photo, pick a product and design, add a name or wish — then hit Preview to see your design on the product.</p>
 <div class="studio">
 <div class="panel">
 <label for="pv-product"><span data-icon="box"></span> Product</label><select id="pv-product"></select>
@@ -34,12 +34,10 @@
 </div>
 </div>
 <div>
-<div class="stage" id="stage"><div id="mug3d" class="mug3d-mount"></div><div class="stage-inner"></div><p class="hint" id="webgl-fallback" style="display:none">3D could not start in this browser, so you are seeing the flat preview. The design, photo and name are exactly as chosen — try Chrome for the rotating 3D mug.</p>
+<div class="stage" id="stage"><div class="stage-inner"></div>
 <div class="stage-controls">
-<button class="btn small ghost" id="reset-view-btn"><span data-icon="rotate"></span> Reset view</button><button class="btn small ghost" id="auto-btn"><span data-icon="pause"></span> Stop rotation</button>
-<button class="btn small" id="magic-btn" style="display:none"><span data-icon="mug"></span> Pour hot drink (magic reveal)</button><label class="magic-slider" id="magic-slider-wrap" style="display:none">Hot drink <input type="range" id="magic-slider" min="0" max="100" value="0" aria-label="Magic mug hot drink reveal"></label>
+<button class="btn small" id="magic-btn" style="display:none"><span data-icon="mug"></span> Pour hot drink (magic reveal)</button>
 </div>
-<p class="drag-hint"><span data-icon="rotate"></span> Drag to rotate 360° · pinch or scroll to zoom</p>
 </div>
 <div class="notice">This is a preview to help you choose. We always send you the final <strong>design proof for approval</strong> before printing.</div>
 </div>
@@ -47,11 +45,9 @@
 
 </main>
 <footer class="site" id="site-footer"></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script src="templates.js"></script>
 <script src="designs.js"></script>
 <script src="logo.js"></script>
-<script src="preview3d.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

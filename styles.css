@@ -175,11 +175,6 @@ label .icon{color:var(--amber)}
 .faq-item button .icon{color:var(--amber);flex:none}
 @media(max-width:640px){.hero-photo img{height:260px}.page-photo img{height:230px}.logo-text small{display:none}}
 
-/* real 3D mug */
-.mug3d-mount{width:100%;min-height:340px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 78%,rgba(255,183,3,.16),transparent 62%)}
-.mug3d-canvas{max-width:100%;display:block;border-radius:14px}
-.magic-slider{display:flex;align-items:center;gap:8px;color:var(--cream);font-size:.85rem;font-weight:600}
-.magic-slider input{accent-color:var(--amber);width:130px}
 .keychain-mock,.mousepad-mock{filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
 
 /* ---- fix pass: exact logo, prominent real photos, shapes, rich designs ---- */

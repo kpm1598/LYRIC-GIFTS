@@ -1,8 +1,7 @@
 /* Lyric Gifts — rich design scenes.
    One SVG engine (1200x600 mug-wrap) used for: template card previews,
-   keychain/mousepad mockups, flat fallback, AND the real 3D mug texture
-   (preview3d.js rasterises this SVG onto the wrap canvas), so the design
-   a customer sees on the card is exactly what wraps the 3D mug.
+   keychain/mousepad mockups and the flat design preview, so the design
+   a customer sees on the card is exactly what they preview.
    Photo slots show a scenic sample print; customer photo replaces it.
    Previous-work scenes recreate Kasim's Canva layouts (no customer data). */
 (function(){
