@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Place Order — Lyric Gifts</title>
+<meta name="description" content="Lyric Gifts Bengaluru — your photo on magic mugs, coffee mugs, keychains and mousepads. Order on WhatsApp.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checkout">
+<header class="site" id="site-header"></header>
+<main>
+
+<section><div class="wrap"><h2 class="title">Place your order</h2>
+<p class="sub">Fill this in, place the order, then one tap sends everything to us on WhatsApp — already typed for you.</p>
+<div id="checkout-area" class="two-col">
+<form class="panel" id="checkout-form">
+<label for="co-name">Your name *</label>
+<input type="text" id="co-name" placeholder="Your full name" required>
+<label for="co-phone">Phone / WhatsApp number *</label>
+<input type="tel" id="co-phone" placeholder="10-digit mobile number" required>
+<label for="co-date">Needed by (occasion date)</label>
+<input type="date" id="co-date">
+<label for="co-pickup">Pickup / delivery</label>
+<select id="co-pickup">
+<option>College pickup (Bengaluru)</option>
+<option>Pickup — will discuss on WhatsApp</option>
+<option>Delivery — will discuss on WhatsApp</option>
+</select>
+<label for="co-note">Any note for us?</label>
+<textarea id="co-note" rows="3" placeholder="Gift for whom? Any special request?"></textarea>
+<div class="notice">📸 <strong>Your photo:</strong> after placing the order, WhatsApp opens with your order typed. Just hit <strong>Send</strong>, then attach your photo(s) in that same chat. That's it!</div>
+<button class="btn" type="submit" style="width:100%">Place order 🎁</button>
+</form>
+<div class="panel"><h3 style="margin-bottom:12px">Order summary</h3><div id="order-summary"></div>
+<p class="hint" style="margin-top:12px">50% advance to start printing · Balance on pickup · Design proof approved before printing · Delivery from 24 Dec 2026, then ready next day.</p></div>
+</div>
+<div id="confirmation" class="confirm" style="display:none">
+<h2>🎉 Order placed!</h2>
+<p>Your order ID is <strong id="order-id"></strong></p>
+<p style="color:var(--muted);margin-top:8px">Last step — send your order to us on WhatsApp. It's already typed, you just hit <strong>Send</strong>, then attach your photo(s) in the chat.</p>
+<div class="order-box" id="order-details"></div>
+<a class="btn wa" id="wa-send" href="#" target="_blank" rel="noopener" style="font-size:1.1rem;padding:16px 34px">💬 Send order on WhatsApp</a>
+<p style="margin-top:16px"><a id="mail-send" href="#">Or email this order to lyricgifts@gmail.com</a></p>
+<p class="hint" style="margin-top:14px">We reply on WhatsApp with price, design proof and advance details.</p>
+</div>
+</div></section>
+
+</main>
+<footer class="site" id="site-footer"></footer>
+<script src="templates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Preview Studio — Lyric Gifts</title>
+<meta name="description" content="Lyric Gifts Bengaluru — your photo on magic mugs, coffee mugs, keychains and mousepads. Order on WhatsApp.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="preview">
+<header class="site" id="site-header"></header>
+<main>
+
+<section><div class="wrap"><h2 class="title">3D Preview Studio</h2>
+<p class="sub">Upload your photo, pick a product and design, add a name or wish — then hit Preview to see your ready product. Drag it to rotate.</p>
+<div class="studio">
+<div class="panel">
+<label for="pv-product">Product</label><select id="pv-product"></select>
+<label for="pv-template">Design template</label><select id="pv-template"></select>
+<label for="pv-photo">Your photo (for photo designs)</label>
+<input type="file" id="pv-photo" accept="image/*">
+<p class="hint">Your photo stays in your browser for preview. When you order, you'll send the photo to us in the WhatsApp chat — one easy attach.</p>
+<label for="pv-name">Name on design (optional)</label>
+<input type="text" id="pv-name" placeholder="e.g. Happy Birthday Ananya">
+<label for="pv-wish">Wish / message (optional)</label>
+<input type="text" id="pv-wish" placeholder="e.g. Love you always!">
+<label for="pv-note">Note for us (optional)</label>
+<input type="text" id="pv-note" placeholder="Anything we should know?">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+<button class="btn" id="preview-btn">✨ Preview</button>
+<button class="btn ghost" id="pv-add">Add this design to cart</button>
+</div>
+</div>
+<div>
+<div class="stage" id="stage"><div class="stage-inner"></div>
+<div class="stage-controls">
+<button class="btn small ghost" id="auto-btn">⏸ Stop rotation</button>
+<button class="btn small" id="magic-btn" style="display:none">☕ Pour hot drink (magic reveal)</button>
+</div>
+<p class="drag-hint">👆 Drag the product to rotate it</p>
+</div>
+<div class="notice">This is a preview to help you choose. We always send you the final <strong>design proof for approval</strong> before printing.</div>
+</div>
+</div></div></section>
+
+</main>
+<footer class="site" id="site-footer"></footer>
+<script src="templates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
